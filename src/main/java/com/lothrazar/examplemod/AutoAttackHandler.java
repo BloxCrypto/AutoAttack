@@ -23,7 +23,7 @@ public class AutoAttackHandler {
       "key.categories." + ModMain.MODID
   );
 
-  private static boolean enabled = true;
+  private static boolean enabled = ConfigManager.AUTO_ATTACK_ENABLED.get();
 
   public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
     event.register(TOGGLE_KEY);
@@ -45,7 +45,7 @@ public class AutoAttackHandler {
       return;
     }
 
-    if (!enabled || minecraft.player == null || minecraft.level == null) {
+    if (!enabled || minecraft.player == null || minecraft.level == null || minecraft.gameMode == null) {
       return;
     }
 
@@ -62,6 +62,6 @@ public class AutoAttackHandler {
       return;
     }
 
-    minecraft.player.attack(target);
+    minecraft.gameMode.attack(minecraft.player, target);
   }
 }

@@ -7,11 +7,11 @@ import net.minecraftforge.common.ForgeConfigSpec.BooleanValue;
 public class ConfigManager extends ConfigTemplate {
 
   private static ForgeConfigSpec CONFIG;
-  public static BooleanValue TESTING;
+  public static BooleanValue AUTO_ATTACK_ENABLED;
   static {
     final ForgeConfigSpec.Builder BUILDER = builder();
     BUILDER.comment("Mod settings").push(ModMain.MODID);
-    TESTING = BUILDER.comment("Testing boolean config").define("doesNothing", true);
+    AUTO_ATTACK_ENABLED = BUILDER.comment("Enable auto attack by default").define("enabledByDefault", true);
     BUILDER.pop(); // one pop for every push
     CONFIG = BUILDER.build();
   }
