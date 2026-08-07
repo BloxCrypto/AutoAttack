@@ -24,6 +24,7 @@ public class AutoAttackHandler {
   );
 
   private static boolean enabled = ConfigManager.AUTO_ATTACK_ENABLED.get();
+  private static int cooldownTicks = 0;
 
   public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
     event.register(TOGGLE_KEY);
@@ -49,6 +50,11 @@ public class AutoAttackHandler {
       return;
     }
 
+    if (cooldownTicks > 0) {
+      cooldownTicks--;
+      return;
+    }
+
     if (minecraft.hitResult == null || minecraft.hitResult.getType() != HitResult.Type.ENTITY) {
       return;
     }
@@ -63,5 +69,14 @@ public class AutoAttackHandler {
     }
 
     minecraft.gameMode.attack(minecraft.player, target);
+    cooldownTicks = getAttackCooldownTicks(minecraft.player);
+  }
+
+  private int getAttackCooldownTicks(Player player) {
+    float strengthDelay = player.getCurrentItemAttackStrengthDelay();
+    if (strengthDelay <= 0.0F) {
+      strengthDelay = 1.0F;
+    }
+    return Math.max(1, (int) Math.ceil(strengthDelay * 20.0F));
   }
 }
