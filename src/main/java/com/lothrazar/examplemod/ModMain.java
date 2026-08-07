@@ -2,6 +2,7 @@ package com.lothrazar.examplemod;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
@@ -13,6 +14,7 @@ public class ModMain {
 
   public static final String MODID = "examplemod";
   public static final Logger LOGGER = LogManager.getLogger();
+  public static AutoAttackHandler AUTO_ATTACK_HANDLER;
 
   public ModMain() {
     IEventBus eventBus = FMLJavaModLoadingContext.get().getModEventBus();
@@ -22,13 +24,15 @@ public class ModMain {
     new ConfigManager();
     FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
     FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setupClient);
+    FMLJavaModLoadingContext.get().getModEventBus().addListener(AutoAttackHandler::registerKeyMappings);
   }
 
   private void setup(final FMLCommonSetupEvent event) {
-    //    MinecraftForge.EVENT_BUS.register(new WhateverEvents()); 
+    // Common setup can stay empty for this client-only feature.
   }
 
   private void setupClient(final FMLClientSetupEvent event) {
-    //for client side only setup
+    AUTO_ATTACK_HANDLER = new AutoAttackHandler();
+    MinecraftForge.EVENT_BUS.register(AUTO_ATTACK_HANDLER);
   }
 }

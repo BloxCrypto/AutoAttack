@@ -18,7 +18,7 @@ modId="examplemod" #mandatory
 version="${mod_version}" #mandatory
  # A display name for the mod
  
-displayName="examplemod" #mandatory
+displayName="Auto Attack" #mandatory
 # A URL to query for updates for this mod. See the JSON update specification <here>
 updateJSONURL="https://raw.githubusercontent.com/Lothrazar/ForgeTemplate/trunk/1.20/update.json" #optional
 # A URL for the "homepage" for this mod, displayed in the mod UI # replace with your website
@@ -33,7 +33,7 @@ authors="${mod_authors}" #optional
 # The description text for the mod (multi line!) (#mandatory)
 
 description='''
-examplemod by ${mod_authors}
+Auto Attack for Forge 1.20.1. Attacks players and mobs when you look at them, excluding block entities. Toggle with J.
 '''
 # A dependency - use the . to indicate dependency for a specific modid. Dependencies are optional.
 [[dependencies.examplemod]] #optional
